@@ -501,12 +501,14 @@ button[label-id="toolbar-reply-label"] .button-icon {
   height: 0 !important;
 }
 
+
 /* ==========================================================================
    Compose window + other panes – match main beige
    ========================================================================== */
 
 /* Compose window toolbars & header area */
 #compose-toolbox,
+#quick-filter-bar,
 #compose-toolbox toolbar,
 #MsgHeadersToolbar,
 #FormatToolbox,
@@ -534,8 +536,10 @@ window,
 #messagepanebox,
 #messagePane,
 #threadPane,
+#threadTree tr[role="toolbar"] th,
 #folderPane {
   background-color: #ece9d8 !important;
+  border-radius: 0 !important;
 }
 
 /* Calendar / other secondary windows if they still look grey */
@@ -543,4 +547,18 @@ window,
 #calendarWindow,
 #tasks-panel {
   background-color: #ece9d8 !important;
+}
+
+#threadTree .tree-table-header hr {
+  border-color: #c0c0c0 !important;
+}
+
+#threadTree .tree-table-header button {
+  background-color: transparent !important;
+}
+
+#quickFilterBarContainer button {
+  background-color: transparent !important;
+  color: #000 !important;
+  border: none !important;
 }
