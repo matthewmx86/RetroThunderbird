@@ -1,0 +1,546 @@
+:root {
+  /* Core palette */
+  --color-bg-main: #ece9d8;
+  --color-text-primary: #000000;
+  --color-text-light: #ffffff;
+  --color-highlight: #316ac5;
+
+  /* Borders */
+  --color-border-light: #c0c0c0;
+  --color-border-medium: #a0a0a0;
+  --color-border-dark: #909090;
+  --color-border-menu: #707070;
+
+  /* Shadows & highlights */
+  --color-shadow: #202020;
+  --color-shadow-light: #f5f5f5;
+  --color-shadow-inset-button: #d4d0c8;
+  --color-shadow-inset-active: #c8c4bb;
+
+  /* Toolbar / background gradients */
+  --color-toolbar-gradient-start: #f1efe2;
+  --color-toolbar-gradient-end: #edead4;
+  --color-button-gradient-start: #fffbf7;
+  --color-button-gradient-end: #efebe5;
+  --color-button-hover-start: #ffffff;
+  --color-button-hover-end: #f4f1ea;
+  --color-button-active-start: #e8e4db;
+  --color-button-active-end: #f0ece3;
+
+  /* Panels & surfaces */
+  --color-popup-bg: rgba(255, 255, 255, 0.94);
+  --color-folder-bg: #ffffff;
+  --color-folder-header: #f1efe2;
+  --color-message-header: #a5a292;
+  --color-thread-header-bg: #ece9d8;
+
+  /* Complex thread header shadows (components) */
+  --color-thread-shadow-1: #909090;
+  --color-thread-shadow-2: rgba(216, 215, 205, 1);
+  --color-thread-shadow-3: rgba(192, 191, 180, 0.5);
+  --color-thread-shadow-4: #e6e3d3;
+
+  /* Thunderbird panel variables (squared, themed) */
+  --arrowpanel-border-radius: 0px !important;
+  --panel-border-radius: 0px !important;
+  --arrowpanel-background: var(--color-popup-bg) !important;
+  --panel-background: var(--color-popup-bg) !important;
+  --arrowpanel-color: var(--color-text-primary) !important;
+  --panel-color: var(--color-text-primary) !important;
+  --arrowpanel-border-color: var(--color-border-menu) !important;
+  --panel-border-color: var(--color-border-menu) !important;
+
+}
+
+/* splitter */
+
+
+#folderPaneSplitter,
+#messagePaneSplitter,
+splitter {
+  border-color: #a0a0a0 !important;
+}
+
+/* ==========================================================================
+   Toolbars & Menubar
+   ========================================================================== */
+#toolbar-menubar {
+  order: -1 !important;
+  border-bottom: 1px solid var(--color-border-light) !important;
+}
+
+#toolbar-menubar,
+#mail-toolbar-menubar2,
+#menubar,
+#mail-bar3,
+#msgToolbar,
+#folderPaneToolbar,
+#unifiedToolbar,
+#navigation-toolbox toolbar,
+#mail-toolbox toolbar {
+  background: linear-gradient(to right, var(--color-toolbar-gradient-start), var(--color-toolbar-gradient-end)) !important;
+  background-image: linear-gradient(to right, var(--color-toolbar-gradient-start), var(--color-toolbar-gradient-end)) !important;
+  border-bottom: 1px solid var(--color-border-light) !important;
+  box-shadow: 0px 1px var(--color-shadow-light), 0px 1px var(--color-shadow-light) inset !important;
+  opacity: 1 !important;
+}
+
+#navigation-toolbox :-moz-window-inactive *:not([disabled]) {
+      opacity: 1 !important;
+}
+
+#PersonalToolbar,
+#mail-bar3 + toolbar {
+  border-bottom: 1px solid var(--color-border-light) !important;
+  box-shadow: 0px 1px var(--color-shadow-light) inset !important;
+}
+
+/* Prevent tab strip / message header from inheriting toolbar gradient */
+#tabs-toolbar,
+#tabmail-tabs,
+#messagepanebox {
+  background: unset !important;
+  background-image: unset !important;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   Toolbar Buttons
+   ========================================================================== */
+#folderPaneWriteMessage,
+#messageHeader toolbarbutton,
+#mail-bar3 toolbarbutton,
+#msgToolbar toolbarbutton,
+#folderPaneToolbar toolbarbutton {
+  background: linear-gradient(to bottom, var(--color-button-gradient-start), var(--color-button-gradient-end)) !important;
+  background-image: linear-gradient(to bottom, var(--color-button-gradient-start), var(--color-button-gradient-end)) !important;
+  border: 1px solid var(--color-border-light) !important;
+  border-radius: 3px !important;
+  box-shadow: inset 0 1px 0 var(--color-text-light), 0 1px 0 var(--color-shadow-inset-button) !important;
+  margin: 1px 2px !important;
+  padding: 2px 6px !important;
+  color: var(--color-text-primary) !important;
+}
+
+#unifiedToolbarContent button:hover,
+toolbarbutton:hover,
+#mail-bar3 toolbarbutton:hover,
+#msgToolbar toolbarbutton:hover {
+  background: linear-gradient(to bottom, var(--color-button-hover-start), var(--color-button-hover-end)) !important;
+  border-color: var(--color-border-medium) !important;
+}
+
+toolbarbutton:active,
+toolbarbutton[open],
+#mail-bar3 toolbarbutton:active,
+#msgToolbar toolbarbutton:active {
+  background: linear-gradient(to bottom, var(--color-button-active-start), var(--color-button-active-end)) !important;
+  box-shadow: inset 0 1px 2px var(--color-shadow-inset-active) !important;
+  border-color: var(--color-border-dark) !important;
+}
+
+toolbarbutton[disabled] {
+  opacity: 0.6 !important;
+  filter: grayscale(0.4) !important;
+}
+
+/* ==========================================================================
+   Menus, Popups & Panels
+   ========================================================================== */
+menupopup,
+popup,
+panel,
+panelview,
+.menupopup-arrowscrollbox,
+menu,
+menuitem,
+.subviewbutton {
+  border-radius: 0px !important;
+}
+
+.menupopup-arrowscrollbox {
+  background-color: var(--color-popup-bg) !important;
+  color: var(--color-text-primary) !important;
+  border: 1px solid var(--color-border-menu) !important;
+  box-shadow: 1px 1px 3px var(--color-shadow) !important;
+}
+
+menu[_moz-menuactive="true"]:not([disabled="true"]),
+menuitem[_moz-menuactive="true"]:not([disabled="true"]),
+menu:hover:not([disabled="true"]),
+menuitem:hover:not([disabled="true"]),
+#appMenu-popup .subviewbutton:hover:not([disabled="true"]) {
+  background-color: var(--color-highlight) !important;
+  color: var(--color-text-light) !important;
+}
+
+:is(menu, menuitem)[_moz-menuactive="true"]:not([disabled="true"]) > :is(.menu-text, .menu-accel, .menu-iconic-left, .menu-iconic-text, label, image),
+:is(menu, menuitem):hover:not([disabled="true"]) > :is(.menu-text, .menu-accel, .menu-iconic-left, .menu-iconic-text, label, image) {
+  color: var(--color-text-light) !important;
+  fill: currentColor !important;
+}
+
+/* ==========================================================================
+   Status Bar
+   ========================================================================== */
+#status-bar {
+  background-color: var(--color-bg-main) !important;
+  background-image: none !important;
+  color: var(--color-text-primary) !important;
+  min-height: 24px !important;
+  height: 23px !important;
+  padding: 1px 6px !important;
+  border-top: 1px solid var(--color-border-medium) !important;
+  box-shadow: inset 0 1px 3px var(--color-border-menu), 0 1px 0 var(--color-shadow-light) !important;
+}
+
+#status-bar statusbarpanel,
+#statusText {
+  background: transparent !important;
+  color: var(--color-text-primary) !important;
+  border: none !important;
+  margin: 0 !important;
+  padding: 0 4px !important;
+}
+
+#status-bar statusbarpanel + statusbarpanel {
+  border-left: 1px solid var(--color-border-light) !important;
+  box-shadow: inset 1px 0 0 var(--color-shadow-light) !important;
+}
+
+#status-bar toolbarbutton,
+#status-bar toolbarbutton:hover {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  margin: 0 2px !important;
+  padding: 1px 4px !important;
+}
+
+#status-bar toolbarbutton:hover {
+  background: linear-gradient(to bottom, var(--color-button-hover-start), var(--color-button-hover-end)) !important;
+  border: 1px solid var(--color-border-medium) !important;
+  border-radius: 3px !important;
+}
+
+#status-bar hbox .statusbarpanel {
+  border-right: 1px solid #c0c0c0 !important;
+}
+
+/* ==========================================================================
+   Message Header
+   ========================================================================== */
+#messageHeader {
+  box-shadow: 0 -1px 0 #505050 inset !important; 
+  background-color: var(--color-message-header) !important;
+  font-weight: bold !important;
+  color: var(--color-text-light) !important;
+}
+
+/* ==========================================================================
+   Thread Pane Header
+   ========================================================================== */
+#threadPaneHeaderBar {
+  background-color: var(--color-thread-header-bg) !important;
+  /*box-shadow:
+    inset 0 -1px var(--color-thread-shadow-1),
+    inset 0 -2px 2px var(--color-thread-shadow-2),
+    inset 0 -4px 4px var(--color-thread-shadow-3),
+    inset 0 -5px 5px var(--color-thread-shadow-4) !important;*/
+  max-height: 26px !important;
+  padding: 0px 6px !important;
+  margin-left: -2px !important;
+  border-bottom: 1px solid #c0c0c0 !important;
+}
+
+#threadPaneHeaderBar .list-header-bar-container-end {
+  border-left: 1px solid var(--color-border-light) !important;
+}
+
+/* ==========================================================================
+   Cards View / Thread Tree
+   ========================================================================== */
+#threadTree tr[is="thread-card"].selected .card-container {
+  background-color: var(--color-highlight) !important;
+  color: var(--color-text-light) !important;
+}
+
+#threadTree {
+  background-color: var(--color-folder-bg) !important;
+  padding: 0 !important;
+}
+
+.card-container {
+  border-radius: 0 !important;
+  border: none !important;
+  border-bottom: 1px solid var(--color-border-light) !important;
+}
+
+td[role="gridcell"]:first-child {
+  padding: 0 !important;
+}
+
+/* ==========================================================================
+   Folder Pane
+   ========================================================================== */
+#folderPane {
+  background-color: var(--color-folder-bg) !important;
+  background: linear-gradient(to bottom, #fff, #f0f0f0) !important;
+}
+
+#folderPaneHeaderBar {
+  background-color: var(--color-folder-header) !important;
+  border-bottom: 1px solid var(--color-border-light) !important;
+}
+
+#folderTree li[is="folder-tree-row"].selected > .container,
+#folderTree:focus-within li[is="folder-tree-row"].selected > .container {
+  background-color: var(--color-highlight) !important;
+  color: var(--color-text-light) !important;
+  border-radius: 0 !important;
+}
+
+#folderTree li[is="folder-tree-row"]:hover > .container,
+#folderTree:focus-within li[is="folder-tree-row"]:hover > .container {
+  border-radius: 0 !important;
+}
+
+/* ==========================================================================
+   Icons
+   ========================================================================== */
+
+#unifiedToolbar {
+  padding: 0px !important;
+}
+
+#unifiedToolbar button:not(.search-button-icon) img,
+#unifiedToolbar button:not(.search-button-icon) .toolbarbutton-icon {
+  height: 30px !important;
+  width: 30px !important;
+  size: 30px 30px !important;
+}
+
+#spacesPinnedButton .toolbarbutton-icon {
+  content: url("images/show-menus.svg") !important;
+}
+
+#spacesPinnedButton {
+  visibility: collapse !important;
+}
+
+.search-button-icon {
+  content: url("images/search.svg") !important;
+  height: 16px !important;
+  width: auto !important;
+}
+
+button[label-id="toolbar-write-message-label"] .button-icon {
+  content: url("images/mail-message-new.svg") !important;
+}
+
+button[label-id=toolbar-delete-label] .button-icon {
+  content: url("images/delete.svg") !important;
+}
+
+button[label-id="toolbar-spam-label"] .button-icon {
+  margin-top: -4px !important;
+  content: url("images/mail-mark-junk.svg") !important;
+}
+
+button[label-id=toolbar-calendar-label] .button-icon {
+  content: url("images/calendar.svg") !important;
+}
+
+button[label-id="toolbar-get-messages-label"] .button-icon {
+  content: url("images/mail-receive.svg") !important;
+}
+
+button[label-id=toolbar-add-ons-and-themes-label] .button-icon {
+  content: url("images/themes.svg") !important;
+}
+
+button[label-id=toolbar-address-book-label] .button-icon {
+  content: url("images/contacts.svg") !important;
+}
+
+button[label-id="toolbar-create-contact-label"] .button-icon {
+  content: url("images/new-contact.svg") !important;
+}
+
+button[label-id="toolbar-reply-label"] .button-icon {
+  content: url("images/mail-reply-sender.svg") !important;
+}
+
+/* Folder Tree */
+#folderTree li:not([data-folder-type]) > .container > .icon,
+#folderTree li > .container > .icon {
+  width: 16px !important;
+  height: 16px !important;
+}
+
+#folderTree li:not([data-folder-type]) > .container > .icon,
+#folderTree li[data-folder-type=""] > .container > .icon {
+  content: url("images/folder.svg") !important;
+}
+
+#folderTree li[data-folder-type="trash"] > .container > .icon {
+  content: url("images/trash.svg") !important;
+}
+
+#folderTree li[data-folder-type="sent"] > .container > .icon {
+  content: url("images/mail-folder-send.svg") !important;
+}
+
+#folderTree li[data-folder-type="drafts"] > .container > .icon {
+  content: url("images/document.svg") !important;
+}
+
+#folderTree li[data-folder-type="junk"] > .container > .icon {
+  content: url("images/mail-mark-junk.svg") !important;
+}
+
+#folderTree li[data-folder-type="outbox"] > .container > .icon {
+  content: url("images/mail-folder-outbox.svg") !important;
+}
+
+#folderTree li[data-folder-type="inbox"] > .container > .icon {
+  content: url("images/mail-receive.svg") !important;
+}
+
+/* Message pane header */
+#folderPaneGetMessages {
+  background-image: url("images/mail-receive.svg") !important;
+}
+
+#folderPaneMoreButton {
+  background-image: url("images/exec.svg") !important;
+}
+
+#messageHeader toolbarbutton .toolbarbutton-icon {
+  height: 20px !important;
+  width: 20px !important;
+}
+
+#messageHeader toolbarbutton[label="Reply"] .toolbarbutton-icon {
+  content: url("images/mail-reply-sender.svg") !important;
+}
+
+#messageHeader toolbarbutton[label="Forward"] .toolbarbutton-icon {
+  margin-top: -3px !important;
+  content: url("images/mail-forward.svg") !important;
+}
+
+#messageHeader toolbarbutton[label="Archive"] .toolbarbutton-icon {
+  content: url("images/archive.svg") !important;
+}
+
+#messageHeader toolbarbutton[label="Spam"] .toolbarbutton-icon {
+  margin-top: -3px !important;
+  content: url("images/mail-mark-junk.svg") !important;
+}
+
+#messageHeader toolbarbutton[label="Delete"] .toolbarbutton-icon {
+  content: url("images/delete.svg") !important;
+  height: 14px !important;
+  width: 14px !important;
+}
+
+#messageHeader toolbarbutton[label="More"] .toolbarbutton-icon {
+  content: url("images/arrow-down.svg") !important;
+  height: 14px !important;
+  width: 14px !important;
+}
+
+/* ==========================================================================
+   Tabs – match Firefox style
+   ========================================================================== */
+
+/* Tab strip basics */
+#tabs-toolbar {
+  box-shadow: none !important;
+  margin-top: -1px !important;
+  background-image: none !important;
+  max-height: 32px !important;
+}
+
+.tabmail-tab {
+  border: 1px solid #c0c0c0 !important;
+  border-bottom: none !important;
+  border-radius: 0 !important;
+  border-top-left-radius: 4px !important;
+  border-top-right-radius: 4px !important;
+  max-height: 28px !important;
+  min-height: 28px !important;
+  margin-top: 6px !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.tab-background {
+  border-radius: 4px 4px 0 0 !important;
+  background-image: none !important;
+}
+
+/* Inactive tabs – same gradient as your Firefox */
+.tabmail-tab:not([selected]) .tab-background,
+.tab-background:not([selected="true"]) {
+  background: linear-gradient(to bottom, #dfddcc, #dcdad0 80%, #d1d0c7 100%) !important;
+}
+
+/* Selected tab – same gradient as your Firefox */
+.tabmail-tab[selected] .tab-background,
+.tab-background[selected="true"] {
+  background: linear-gradient(to bottom, #fff7f7, #ece9d8) !important;
+  border-bottom: none !important;
+  color: #000 !important;
+}
+
+/* Hide the default top line / indicator */
+.tab-line {
+  display: none !important;
+  height: 0 !important;
+}
+
+/* ==========================================================================
+   Compose window + other panes – match main beige
+   ========================================================================== */
+
+/* Compose window toolbars & header area */
+#compose-toolbox,
+#compose-toolbox toolbar,
+#MsgHeadersToolbar,
+#FormatToolbox,
+#FormatToolbar {
+  background: linear-gradient(to right, #f1efe2, #edead4) !important;
+  background-color: #ece9d8 !important;
+  color: #000000 !important;
+  border-bottom: 1px solid #c0c0c0 !important;
+}
+
+/* Header fields themselves (To/Subject etc.) keep white for readability */
+#msgIdentity,
+#msgSubject,
+#cardsPaneHeader,
+.textbox-addressingWidget,
+.addressingWidget {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Broader window / pane fallbacks */
+window,
+#messengerWindow,
+#composeWindow,
+#messagepanebox,
+#messagePane,
+#threadPane,
+#folderPane {
+  background-color: #ece9d8 !important;
+}
+
+/* Calendar / other secondary windows if they still look grey */
+#calendar-panel,
+#calendarWindow,
+#tasks-panel {
+  background-color: #ece9d8 !important;
+}

@@ -1,6 +1,9 @@
 # RetroThunderbird
 Outlook inspired userChrome themes for Thunderbird.
 
+## Screenshots
+![OutlookXP](Screenshots/OutlookXP.png)
+
 # Installation
 
 ### 1. Enable userChrome.css
